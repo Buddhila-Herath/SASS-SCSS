@@ -1,6 +1,7 @@
 @use "./resets";
 @use "./variables";
 @use "sass:map";
+@use "sass:color";
 
 @function weight($weight-name){
   @return map.get(variables.$font-weights, $weight-name);
@@ -12,10 +13,16 @@
   align-items: center;
   flex-direction: #{$direction};
 }
-@mixin theme($light-theme: true){
+@mixin theme($light-theme: false){
   @if $light-theme{
-    background: lighten(variables.$primary-color, 100%);
-    color: darken(variables.$text-color, 100%);
+    background: color.scale(variables.$primary-color, $lightness: 100%);
+    color: color.scale(variables.$text-color, $lightness: 60%);
+  }
+}
+
+@mixin mobile {
+  @media(max-width:variables.$mobile) {
+    @content;
   }
 }
 body{
@@ -24,15 +31,24 @@ body{
 }
 
 .main{
-  @include flexCenter("column");
+  @include flexCenter("row");
   width: 90%;
   margin: 0 auto;
-
-  &__paragraph{
+  width: calc(90% - 50%);
+  &__paragraph1 {
     font-weight: weight("light");
     &:hover{
-      color: bisque;
+      color: blueviolet;
     }
+  }
+  &__paragraph2{
+    @extend .main__paragraph1;
+    &:hover {
+      color: variables.$accent-color;
+    }
+  }
+  @include mobile {
+    flex-direction: row;
   }
 }
 

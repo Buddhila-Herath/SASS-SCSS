@@ -13,18 +13,27 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  flex-direction: column;
+  flex-direction: row;
   width: 90%;
   margin: 0 auto;
+  width: 40%;
 }
-.main__paragraph {
+.main__paragraph1, .main__paragraph2 {
   font-weight: 300;
 }
-.main__paragraph:hover {
-  color: bisque;
+.main__paragraph1:hover, .main__paragraph2:hover {
+  color: blueviolet;
+}
+.main__paragraph2:hover {
+  color: orange;
+}
+@media (max-width: 800px) {
+  .main {
+    flex-direction: row;
+  }
 }
 
 .light {
   background: white;
-  color: black;
+  color: rgb(102.2, 255, 102.2);
 }/*# sourceMappingURL=main.css.map */
