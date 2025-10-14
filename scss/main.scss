@@ -1,0 +1,41 @@
+@use "./resets";
+@use "./variables";
+@use "sass:map";
+
+@function weight($weight-name){
+  @return map.get(variables.$font-weights, $weight-name);
+}
+
+@mixin flexCenter($direction){
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: #{$direction};
+}
+@mixin theme($light-theme: true){
+  @if $light-theme{
+    background: lighten(variables.$primary-color, 100%);
+    color: darken(variables.$text-color, 100%);
+  }
+}
+body{
+  background-color: variables.$primary-color;
+  color: variables.$text-color;
+}
+
+.main{
+  @include flexCenter("column");
+  width: 90%;
+  margin: 0 auto;
+
+  &__paragraph{
+    font-weight: weight("light");
+    &:hover{
+      color: bisque;
+    }
+  }
+}
+
+.light {
+  @include theme($light-theme: true);
+}
